@@ -48,7 +48,7 @@ footer {
 .input-section {
     display: flex;
     gap: var(--spacing);
-    margin-bottom: 0.5rem;
+    margin-bottom: 2rem;
 }
 
 .input-section input {
@@ -85,30 +85,6 @@ footer {
     background-color: #1d4ed8;
 }
 
-/* Date picker (Feature 3) */
-.date-picker {
-    display: none;
-    margin-bottom: 2rem;
-}
-
-.date-picker.visible {
-    display: block;
-}
-
-.date-picker input {
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.375rem;
-    font-size: 1rem;
-    width: 100%;
-}
-
-.date-picker input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
 /* Filter buttons (Feature 2) */
 .filters {
     display: flex;
@@ -133,28 +109,6 @@ footer {
 }
 
 .filter-btn.active {
-    background-color: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
-}
-
-/* Sort button (Feature 3) */
-.sort-btn {
-    padding: 0.5rem 1rem;
-    background-color: #f3f4f6;
-    color: var(--color-text);
-    border: 1px solid #e5e7eb;
-    border-radius: 0.375rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.sort-btn:hover {
-    background-color: #e5e7eb;
-}
-
-.sort-btn.active {
     background-color: var(--color-primary);
     color: white;
     border-color: var(--color-primary);
@@ -222,28 +176,4 @@ footer {
 
 .todo-delete:active {
     background-color: #b91c1c;
-}
-
-/* Due date display (Feature 3) */
-.todo-due-date {
-    flex-shrink: 0;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.todo-due-date.overdue {
-    background-color: #fee2e2;
-    color: #dc2626;
-}
-
-.todo-due-date.today {
-    background-color: #fef3c7;
-    color: #d97706;
-}
-
-.todo-due-date.upcoming {
-    background-color: #dcfce7;
-    color: #059669;
 }
