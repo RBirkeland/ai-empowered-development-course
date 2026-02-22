@@ -1,4 +1,4 @@
-import { format, isPast, isSameDay, parseISO } from 'date-fns';
+import { format, isPast, isSameDay, parseISO, addDays } from 'date-fns';
 
 // Todos array (Feature 1)
 let todos = [];
@@ -91,7 +91,18 @@ function deleteTodo(id) {
 function formatDueDate(dateString) {
     if (!dateString) return null;
     try {
-        return format(parseISO(dateString), 'MMM d, yyyy');
+        const date = parseISO(dateString);
+        const today = new Date();
+        const tomorrow = addDays(today, 1);
+
+        if (isSameDay(date, today)) {
+            return 'Today';
+        }
+        if (isSameDay(date, tomorrow)) {
+            return 'Tomorrow';
+        }
+
+        return format(date, 'MMMM d');
     } catch (e) {
         return null;
     }
