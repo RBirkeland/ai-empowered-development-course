@@ -23,7 +23,6 @@ function loadTodos() {
         const stored = localStorage.getItem('todos');
         if (stored) {
             todos = JSON.parse(stored);
-            nextId = parseInt(localStorage.getItem('nextId'), 10) || todos.length + 1;
         }
     } catch {
         console.warn('Corrupted todo storage — resetting.');
@@ -32,6 +31,10 @@ function loadTodos() {
     }
     // Normalise legacy todos that predate the priority / favorite fields
     todos = todos.map(t => ({ favorite: false, ...t, priority: sanitizePriority(t.priority) }));
+    // Recover nextId from highest existing id to avoid collisions
+    if (todos.length > 0) {
+        nextId = Math.max(...todos.map(t => t.id)) + 1;
+    }
 }
 
 // Current filter (Feature 2)
@@ -88,10 +91,13 @@ function init() {
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
         const mod = e.ctrlKey || e.metaKey;
-        if (mod && e.key === 'z' && !e.shiftKey) {
+        if (!mod) return;
+        const tag = document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement.isContentEditable) return;
+        if (e.key === 'z' && !e.shiftKey) {
             e.preventDefault();
             undo();
-        } else if (mod && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) {
+        } else if (e.key === 'y' || (e.key === 'z' && e.shiftKey)) {
             e.preventDefault();
             redo();
         }
@@ -148,10 +154,9 @@ function importTodos(file) {
                 alert('Invalid file: expected a todos array.');
                 return;
             }
+            saveSnapshot();
             todos = data.todos.map(t => ({ favorite: false, ...t, priority: sanitizePriority(t.priority) }));
-            nextId = typeof data.nextId === 'number' ? data.nextId : todos.length + 1;
-            undoStack.length = 0;
-            redoStack.length = 0;
+            nextId = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
             saveTodos();
             updateUndoRedoBtns();
             renderTodos();
@@ -253,7 +258,7 @@ function addTodo() {
         completed: false,
         favorite: false,
         dueDate: dueDateInput.value || null,
-        priority: prioritySelect.value || 'medium'
+        priority: sanitizePriority(prioritySelect.value)
     });
 
     input.value = '';
