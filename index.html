@@ -9,6 +9,7 @@
 <body>
     <header>
         <h1>My App</h1>
+        <button id="darkModeBtn">Dark mode</button>
     </header>
 
     <main>
@@ -16,13 +17,32 @@
             <h1>My Todos</h1>
             <div class="input-section">
                 <input type="text" id="todoInput" placeholder="Add a new todo...">
+                <input type="date" id="dueDateInput" title="Due date (optional)">
+                <select id="prioritySelect" title="Priority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                </select>
                 <button id="addBtn">Add</button>
+            </div>
+
+            <div class="io-controls">
+                <button id="exportBtn">Export JSON</button>
+                <label id="importLabel">Import JSON
+                    <input type="file" id="importInput" accept=".json" style="display:none">
+                </label>
             </div>
 
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="active">Active</button>
                 <button class="filter-btn" data-filter="completed">Completed</button>
+                <div class="history-controls">
+                    <button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+                    <button id="redoBtn" title="Redo (Ctrl+Y)">Redo</button>
+                </div>
+                <button class="sort-btn" id="sortByDueDateBtn">Sort by due date</button>
+                <button class="sort-btn" id="sortByPriorityBtn">Sort by priority</button>
             </div>
 
             <ul class="todoList" id="todoList"></ul>
