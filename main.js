@@ -19,13 +19,19 @@ function saveTodos() {
 }
 
 function loadTodos() {
-    const stored = localStorage.getItem('todos');
-    if (stored) {
-        todos = JSON.parse(stored);
-        nextId = parseInt(localStorage.getItem('nextId'), 10) || todos.length + 1;
+    try {
+        const stored = localStorage.getItem('todos');
+        if (stored) {
+            todos = JSON.parse(stored);
+            nextId = parseInt(localStorage.getItem('nextId'), 10) || todos.length + 1;
+        }
+    } catch {
+        console.warn('Corrupted todo storage — resetting.');
+        todos = [];
+        nextId = 1;
     }
     // Normalise legacy todos that predate the priority / favorite fields
-    todos = todos.map(t => ({ priority: 'medium', favorite: false, ...t }));
+    todos = todos.map(t => ({ priority: 'medium', favorite: false, ...t, priority: sanitizePriority(t.priority) }));
 }
 
 // Current filter (Feature 2)
@@ -127,7 +133,9 @@ function exportTodos() {
     const a = document.createElement('a');
     a.href = url;
     a.download = 'todos.json';
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
 
@@ -208,10 +216,16 @@ function changePriority(id, value) {
     const todo = todos.find(t => t.id === id);
     if (todo) {
         saveSnapshot();
-        todo.priority = value;
+        todo.priority = sanitizePriority(value);
         saveTodos();
         renderTodos();
     }
+}
+
+// Sanitize priority — only allow known values, default to 'medium'
+const VALID_PRIORITIES = new Set(['high', 'medium', 'low']);
+function sanitizePriority(value) {
+    return VALID_PRIORITIES.has(value) ? value : 'medium';
 }
 
 // T013: Priority sort weight helper
