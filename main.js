@@ -31,7 +31,7 @@ function loadTodos() {
         nextId = 1;
     }
     // Normalise legacy todos that predate the priority / favorite fields
-    todos = todos.map(t => ({ priority: 'medium', favorite: false, ...t, priority: sanitizePriority(t.priority) }));
+    todos = todos.map(t => ({ favorite: false, ...t, priority: sanitizePriority(t.priority) }));
 }
 
 // Current filter (Feature 2)
@@ -148,7 +148,7 @@ function importTodos(file) {
                 alert('Invalid file: expected a todos array.');
                 return;
             }
-            todos = data.todos.map(t => ({ priority: 'medium', favorite: false, ...t }));
+            todos = data.todos.map(t => ({ favorite: false, ...t, priority: sanitizePriority(t.priority) }));
             nextId = typeof data.nextId === 'number' ? data.nextId : todos.length + 1;
             undoStack.length = 0;
             redoStack.length = 0;
