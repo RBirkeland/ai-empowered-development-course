@@ -24,8 +24,8 @@ function loadTodos() {
         todos = JSON.parse(stored);
         nextId = parseInt(localStorage.getItem('nextId'), 10) || todos.length + 1;
     }
-    // T003: normalise legacy todos that predate the priority field
-    todos = todos.map(t => ({ priority: 'medium', ...t }));
+    // Normalise legacy todos that predate the priority / favorite fields
+    todos = todos.map(t => ({ priority: 'medium', favorite: false, ...t }));
 }
 
 // Current filter (Feature 2)
@@ -140,7 +140,7 @@ function importTodos(file) {
                 alert('Invalid file: expected a todos array.');
                 return;
             }
-            todos = data.todos.map(t => ({ priority: 'medium', ...t }));
+            todos = data.todos.map(t => ({ priority: 'medium', favorite: false, ...t }));
             nextId = typeof data.nextId === 'number' ? data.nextId : todos.length + 1;
             undoStack.length = 0;
             redoStack.length = 0;
@@ -192,6 +192,17 @@ function updateUndoRedoBtns() {
 
 // --- Priority (T009, T013) ---
 
+// Toggle favorite star
+function toggleFavorite(id) {
+    const todo = todos.find(t => t.id === id);
+    if (todo) {
+        saveSnapshot();
+        todo.favorite = !todo.favorite;
+        saveTodos();
+        renderTodos();
+    }
+}
+
 // T009: Change priority on an existing todo
 function changePriority(id, value) {
     const todo = todos.find(t => t.id === id);
@@ -226,6 +237,7 @@ function addTodo() {
         id: nextId++,
         text: text,
         completed: false,
+        favorite: false,
         dueDate: dueDateInput.value || null,
         priority: prioritySelect.value || 'medium'
     });
@@ -292,6 +304,7 @@ function renderTodos() {
             : 'Medium';
 
         li.innerHTML = `
+            <button class="todo-favorite ${todo.favorite ? 'is-favorite' : ''}" title="Toggle favorite">${todo.favorite ? '★' : '☆'}</button>
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
             <span class="todo-text">${escapeHtml(todo.text)}</span>
             <span class="priority-badge priority-badge--${todo.priority}">${priorityLabel}</span>
@@ -304,6 +317,7 @@ function renderTodos() {
             <button class="todo-delete">Delete</button>
         `;
 
+        li.querySelector('.todo-favorite').addEventListener('click', () => toggleFavorite(todo.id));
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
         li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
         li.querySelector('.priority-select').addEventListener('change', (e) => changePriority(todo.id, e.target.value));

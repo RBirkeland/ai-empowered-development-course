@@ -295,6 +295,27 @@ footer {
     background-color: #b91c1c;
 }
 
+/* Favorite star toggle */
+.todo-favorite {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--color-muted);
+    padding: 0;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.todo-favorite:hover {
+    transform: scale(1.2);
+}
+
+.todo-favorite.is-favorite {
+    color: #f59e0b;
+}
+
 /* Priority badge (T004) */
 .priority-badge {
     flex-shrink: 0;
