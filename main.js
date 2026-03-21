@@ -1,3 +1,5 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { VibeKanbanWebCompanion } from 'vibe-kanban-web-companion';
 
 // Todos array
@@ -59,8 +61,10 @@ function init() {
 }
 
 function initVibeKanban() {
-    const companion = new VibeKanbanWebCompanion();
-    companion.render(document.body);
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    root.render(React.createElement(VibeKanbanWebCompanion));
 }
 
 // Add, toggle, delete todos
