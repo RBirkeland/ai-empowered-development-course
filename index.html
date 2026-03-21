@@ -8,7 +8,10 @@
 </head>
 <body>
     <header>
-        <h1>My App</h1>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>My App</h1>
+            <button id="themeToggle">🌙 Dark</button>
+        </div>
     </header>
 
     <main>
@@ -20,10 +23,19 @@
                 <button id="orderBtn">Sort: Oldest→Newest</button>
             </div>
 
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search todos...">
+            </div>
+
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="active">Active</button>
                 <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <div class="export-import">
+                <button id="exportBtn">Export JSON</button>
+                <button id="importBtn">Import JSON</button>
             </div>
 
             <ul class="todoList" id="todoList"></ul>
