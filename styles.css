@@ -232,6 +232,27 @@ footer {
     word-break: break-word;
 }
 
+.todo-edit {
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.todo-edit:hover {
+    background-color: #2563eb;
+}
+
+.todo-edit:active {
+    background-color: #1d4ed8;
+}
+
 .todo-delete {
     flex-shrink: 0;
     padding: 0.5rem 0.75rem;

@@ -97,6 +97,16 @@ function deleteTodo(id) {
     renderTodos();
 }
 
+function editTodo(id) {
+    const todo = todos.find(t => t.id === id);
+    if (!todo) return;
+    const newText = prompt('Edit todo:', todo.text);
+    if (newText !== null && newText.trim() !== '') {
+        todo.text = newText.trim();
+        renderTodos();
+    }
+}
+
 // Render todos
 function renderTodos() {
     const todoList = document.getElementById('todoList');
@@ -112,11 +122,13 @@ function renderTodos() {
         li.innerHTML = `
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
             <span class="todo-text">${escapeHtml(todo.text)}</span>
+            <button class="todo-edit">Edit</button>
             <button class="todo-delete">Delete</button>
         `;
 
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
         li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
+        li.querySelector('.todo-edit').addEventListener('click', () => editTodo(todo.id));
 
         todoList.appendChild(li);
     });
