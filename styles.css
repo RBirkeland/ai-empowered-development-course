@@ -198,6 +198,7 @@ footer {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-wrap: wrap;
     padding: 1rem;
     border: 1px solid var(--color-border);
     border-radius: 0.375rem;
@@ -251,4 +252,11 @@ footer {
 
 .todo-delete:active {
     background-color: #b91c1c;
+}
+
+.todo-timestamp {
+    width: 100%;
+    font-size: 0.75rem;
+    color: var(--color-secondary-text);
+    margin-top: 0.25rem;
 }

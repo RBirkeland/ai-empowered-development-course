@@ -77,7 +77,8 @@ function addTodo() {
     todos.push({
         id: nextId++,
         text: text,
-        completed: false
+        completed: false,
+        createdAt: new Date().toISOString()
     });
 
     input.value = '';
@@ -113,6 +114,7 @@ function renderTodos() {
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
             <span class="todo-text">${escapeHtml(todo.text)}</span>
             <button class="todo-delete">Delete</button>
+            <div class="todo-timestamp">${todo.createdAt ? new Date(todo.createdAt).toLocaleString() : ''}</div>
         `;
 
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
@@ -225,6 +227,7 @@ function loadTodos() {
     const saved = localStorage.getItem('todos');
     if (saved) {
         todos = JSON.parse(saved);
+        todos.forEach(t => { if (!t.createdAt) t.createdAt = ''; });
         if (todos.length > 0) {
             nextId = Math.max(...todos.map(t => t.id)) + 1;
         }
