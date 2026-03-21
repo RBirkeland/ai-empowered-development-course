@@ -97,6 +97,18 @@ function deleteTodo(id) {
     renderTodos();
 }
 
+function duplicateTodo(id) {
+    const todo = todos.find(t => t.id === id);
+    if (!todo) return;
+    todos.push({
+        id: nextId++,
+        text: todo.text,
+        completed: false,
+        createdAt: new Date().toISOString()
+    });
+    renderTodos();
+}
+
 // Render todos
 function renderTodos() {
     const todoList = document.getElementById('todoList');
@@ -112,11 +124,13 @@ function renderTodos() {
         li.innerHTML = `
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
             <span class="todo-text">${escapeHtml(todo.text)}</span>
+            <button class="todo-duplicate">Duplicate</button>
             <button class="todo-delete">Delete</button>
         `;
 
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
         li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
+        li.querySelector('.todo-duplicate').addEventListener('click', () => duplicateTodo(todo.id));
 
         todoList.appendChild(li);
     });
