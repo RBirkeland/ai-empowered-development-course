@@ -1,11 +1,14 @@
 import { VibeKanbanWebCompanion } from 'vibe-kanban-web-companion';
 
-// Todos array (Feature 1)
+// Todos array
 let todos = [];
 let nextId = 1;
 
-// Current filter (Feature 2)
+// Current filter
 let currentFilter = 'all';
+
+// Sort order
+let sortOrder = 'oldestFirst';
 
 document.addEventListener('DOMContentLoaded', () => {
     init();
@@ -13,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function init() {
+    // Load todos from localStorage
+    loadTodos();
+
+    // Initialize sort order from localStorage
+    initSortOrder();
+
     // Wire up add button
     const addBtn = document.getElementById('addBtn');
     const todoInput = document.getElementById('todoInput');
@@ -36,7 +45,7 @@ function initVibeKanban() {
     companion.render(document.body);
 }
 
-// Feature 1: Add, toggle, delete todos
+// Add, toggle, delete todos
 function addTodo() {
     const input = document.getElementById('todoInput');
     const text = input.value.trim();
@@ -66,7 +75,7 @@ function deleteTodo(id) {
     renderTodos();
 }
 
-// Feature 1: Render todos
+// Render todos
 function renderTodos() {
     const todoList = document.getElementById('todoList');
     const filteredTodos = getFilteredTodos();
@@ -89,23 +98,22 @@ function renderTodos() {
 
         todoList.appendChild(li);
     });
+
+    // Save todos to localStorage
+    saveTodos();
 }
 
-// Feature 2: Filter todos based on current filter
+// Filter todos based on current filter
 function getFilteredTodos() {
-    if (currentFilter === 'active') {
-        return todos.filter(t => !t.completed);
-    } else if (currentFilter === 'completed') {
-        return todos.filter(t => t.completed);
-    }
-    return todos; // 'all'
+    if (currentFilter === 'active') return todos.filter(t => !t.completed);
+    if (currentFilter === 'completed') return todos.filter(t => t.completed);
+    return todos;
 }
 
-// Feature 2: Set filter and update UI
+// Set filter and update UI
 function setFilter(filter) {
     currentFilter = filter;
 
-    // Update button styling
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
         btn.classList.remove('active');
@@ -115,6 +123,28 @@ function setFilter(filter) {
     });
 
     renderTodos();
+}
+
+// Sort order: Initialize from localStorage
+function initSortOrder() {
+    const savedSortOrder = localStorage.getItem('sortOrder') || 'oldestFirst';
+    sortOrder = savedSortOrder;
+}
+
+// Load todos from localStorage
+function loadTodos() {
+    const saved = localStorage.getItem('todos');
+    if (saved) {
+        todos = JSON.parse(saved);
+        if (todos.length > 0) {
+            nextId = Math.max(...todos.map(t => t.id)) + 1;
+        }
+    }
+}
+
+// Save todos to localStorage
+function saveTodos() {
+    localStorage.setItem('todos', JSON.stringify(todos));
 }
 
 // Utility function to escape HTML
